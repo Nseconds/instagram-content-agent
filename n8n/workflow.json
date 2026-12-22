@@ -1,0 +1,125 @@
+{
+  "name": "Instagram Content Agent - daily draft + weekly learning",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Every day 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "Make Reel draft",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "command": "cd \"{{$env.IG_AGENT_DIR}}\" && python -m igagent draft"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Every Sunday 20:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                0
+              ],
+              "triggerAtHour": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4",
+      "name": "Pull insights",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        240,
+        220
+      ],
+      "parameters": {
+        "command": "cd \"{{$env.IG_AGENT_DIR}}\" && python -m igagent insights"
+      }
+    },
+    {
+      "id": "5",
+      "name": "Learning report",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        480,
+        220
+      ],
+      "parameters": {
+        "command": "cd \"{{$env.IG_AGENT_DIR}}\" && python -m igagent report"
+      }
+    }
+  ],
+  "connections": {
+    "Every day 08:00": {
+      "main": [
+        [
+          {
+            "node": "Make Reel draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Sunday 20:00": {
+      "main": [
+        [
+          {
+            "node": "Pull insights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull insights": {
+      "main": [
+        [
+          {
+            "node": "Learning report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

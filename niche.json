@@ -1,0 +1,15 @@
+{
+  "name": "AI tools and tech careers, explained simply",
+  "keywords": ["ai", "gpt", "gemini", "claude", "llm", "openai", "python", "data", "machine learning", "agent", "job", "career", "tech"],
+  "subreddits": ["artificial", "MachineLearning", "LocalLLaMA", "developersIndia"],
+  "hn_queries": ["AI", "LLM"],
+  "google_trends_geo": "IN",
+  "fallback_topics": ["How AI agents actually work", "3 free AI tools for students", "What an ML engineer does all day"],
+  "hashtags_per_post": 10,
+  "explore_rate": 0.2,
+  "hashtags": {
+    "core": ["ai", "artificialintelligence", "machinelearning", "tech", "datascience"],
+    "growth": ["chatgpt", "aitools", "coding", "programming", "techtips", "futureofwork"],
+    "long_tail": ["mlengineer", "llmapps", "aiagents", "techcareersindia", "learnai"]
+  }
+}
